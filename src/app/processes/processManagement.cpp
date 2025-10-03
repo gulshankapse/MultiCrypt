@@ -6,7 +6,7 @@
 ProcessManagement::ProcessManagement(){}
 
 bool ProcessManagement::submitToQueue(std::unique_ptr<Task> task){
-    taskQueue.push(std::move(task));
+    taskQueue.push(std::move(task));    
     return true;
 }
 

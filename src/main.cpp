@@ -1,7 +1,7 @@
 #include <iostream>
 #include <filesystem> 
-#include "./src/app/processes/processManagement.hpp"
-#include "./src/app/processes/task.hpp"
+#include "./app/processes/processManagement.hpp"
+#include "./app/processes/task.hpp"
 
 namespace fs = std::filesystem;
 
@@ -23,7 +23,7 @@ int main(int argc, char *argv[]){
             for(const auto &entry: fs::recursive_directory_iterator(directory)){
                 if(entry.is_regular_file()){
                     std::string file_path = entry.path().string();
-std::cout << "Processing file: " << file_path << std::endl;
+                    std::cout << "Processing file: " << file_path << std::endl;
 
                     IO io(file_path);
                     std::fstream f_stream = std::move(io.getFileStream());
